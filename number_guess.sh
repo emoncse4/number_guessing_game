@@ -46,3 +46,14 @@ while true; do
     break
   fi
 done
+
+# Update user stats
+if [[ $GAMES_PLAYED -eq 0 ]]; then
+  UPDATE=$($PSQL "UPDATE users SET games_played=1, best_game=$NUMBER_OF_GUESSES WHERE username='$USERNAME'")
+else
+  ((GAMES_PLAYED++))
+  if [[ $NUMBER_OF_GUESSES -lt $BEST_GAME ]]; then
+    BEST_GAME=$NUMBER_OF_GUESSES
+  fi
+  UPDATE=$($PSQL "UPDATE users SET games_played=$GAMES_PLAYED, best_game=$BEST_GAME WHERE username='$USERNAME'")
+fi
