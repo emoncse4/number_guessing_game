@@ -19,3 +19,9 @@ else
   IFS="|" read USER_ID GAMES_PLAYED BEST_GAME <<< "$USER_INFO"
   echo "Welcome back, $USERNAME! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
 fi
+
+# Generate secret number
+SECRET=$(( RANDOM % 1000 + 1 ))
+NUMBER_OF_GUESSES=0
+
+echo "Guess the secret number between 1 and 1000:"
